@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me</title>
+    <link rel="stylesheet" href="style6.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+<section class="header">
+<style>
+    .bounce {
+        animation: bounce 1s infinite;
+    }
+    @keyframes bounce {
+
+        0%,100% {transform:translateY(0); }
+        50% {transform:translateY(-10px); }
+    }
+
+</style>
+    <div class="hero">
+        
+        <video autoplay loop muted plays-inline class="back-video">
+            <source src="cont.mp4" type="video/mp4">
+        </video>
+        
+        <audio controls autoplay class="music">
+            <source src="newbg2.mp3">
+        </audio>
+        <section class="header">
+        <nav>
+            <div class="nav-links" id="navLinks">
+
+            <ul>
+                 <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="education.html">EDUCATION</a></li>
+                <li><a href="experience.html">EXPERIENCE</a></li>
+                <li><a href="family.html">FAMILY</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+            </div>
+        </nav>
+        </section>
+        <div class="content">
+            <h1 class="glow">CONTACT ME</h1>
+            <h3><span class="auto-type"></span></h3>
+        </div>
+        
+    <!---script--->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    
+    <script>
+        var typed = new Typed(".auto-type", { strings: ["DON'T FORGET TO TEXT ME, HI!"], typeSpeed: 60, backSpeed: 90, loop: true })
+    </script>
+        
+    </div>
+    </section>
+
+<!---contact--->
+    <section class="tl">
+    
+    <h1>Follow Me!</h1>
+    <h3><span class="autotype"></span></h3>
+    
+   
+            <div class="media">
+            <h2>My Social Media</h2>
+                <a href="https://www.instagram.com/bobpitybih.exe/"><i class="fa-brands fa-instagram  fa-2x"></i></a><span class="ml-1"></span> 
+            </div>
+        
+        <h3><span class="typing"></span></h3>
+    
+        <center>
+        <script> 
+        var typed = new Typed(".typing", { strings: ["Email me!"], typeSpeed: 55, backSpeed: 70, loop: true,  })
+        </script>
+        
+            <div class="contact-right">
+                <form name="submit-to-google-sheet">
+                    <input type="text" name="Name" placeholder="Your Name" required> 
+                    <input type="email" name="Email" placeholder="Your Email" required> 
+                    <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
+                    <button type="submit" class="btn">Submit</button>
+                </form>
+                <span id="msg"></span>
+            </div>
+        </center>
+    <!---icons--->
+    
+    <div class="icons2">
+    <a href="experience.html"><i class="fa-solid fa-arrow-left"></i></a><span class="ml-1"></span>
+    </div>
+    
+</section>
+    
+    
+<!---footer--->
+    
+<section class="footer">
+    <h4>All Rights Reserved, 2026</h4>
+    <p>by Mazni Harit</p>
+</section>
+    
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbyDnE8YxemG9rco1ekvKUUwybfwGoPVhD2iR_LBJjt44aidB-8JZPkdbCX4DyApukBL/exec'
+  const form = document.forms['submit-to-google-sheet']
+  const msg = document.getElementById("msg")
+
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        msg.innerHTML = "Yay, I have received the message!"
+        setTimeout(function(){
+            msg.innerHTML = ""
+            
+        },5000)
+        form.reset()
+    })
+      .catch(error => console.error('Oh no, try again', error.message))
+  })
+</script>
+
+</body>
+</html>

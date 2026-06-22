@@ -1,0 +1,283 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #ffffffba;
+    color: #ffffffc1;
+    animation: fadeInAnimation 3s ease forwards;
+}
+
+@keyframes fadeInAnimation {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ================= HERO ================= */
+.hero {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BACKGROUND IMAGE */
+.bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+    z-index: -2;
+}
+
+/* DARK OVERLAY */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    z-index: -1;
+}
+
+/* ================= NAV ================= */
+nav{
+    width: 100%;
+    height: 5%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 30px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(0, 0, 0, 0.27);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px black;
+    z-index: 1;
+
+}
+nav .logo{
+    width: 100px;
+    margin-top: 5px;
+}
+.nav-links{
+    flex: 1;
+    text-align: right;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+.nav-links ul li{
+    list-style: none;
+    display: inline-block;
+    padding: 8px 12px;
+    position: relative;
+}
+.nav-links ul li a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 17px;
+    font-weight: bold;
+}
+.nav-links ul li::after{
+    content: '';
+    width: 0%;
+    height: 2px;
+    background: #000000;
+    display: block;
+    margin: auto;
+    transition: 0.5s;
+}
+.nav-links ul li:hover::after{
+    width: 100%;
+}
+.content{
+    text-align: center;
+}
+.content h1{
+    font-size: 90px;
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+.content h3{
+    font-size: 25px;
+    color: #fff;
+    font-weight: 600;
+    margin-top: -35px;
+    margin-bottom: 0;
+}
+
+.content p{
+    font-size: 15px;
+    color: #ffffff;
+    font-weight: 400;
+    margin-top: -10px;
+    font-style: italic;
+    
+}
+.fade {
+    animation: fadeIn 5.5s;
+}
+@keyframes fadeIn{
+    0% {opacity: 0%}
+    100% {opacity: 1;}
+}
+
+/* ================= HERO TEXT ================= */
+.hero-text {
+    text-align: center;
+    z-index: 1;
+}
+
+.hero-text h1 {
+    font-size: 80px;
+    font-weight: 700;
+}
+
+.hero-text h3 {
+    font-size: 22px;
+    font-weight: 400;
+}
+
+/* bounce animation */
+.bounce {
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ================= EDUCATION SECTION ================= */
+.education {
+    padding: 100px 20px;
+    text-align: center;
+    background: #33566cd4;
+}
+
+.section-title {
+    font-size: 40px;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    width: 120px;
+    height: 4px;
+    background: linear-gradient(to right, #f7eb96, #c48805);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -10px;
+}
+
+/* ================= EDUCATION CARDS ================= */
+.edu-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.edu-card {
+    width: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: 0.3s;
+    position: relative;
+}
+
+.edu-card:hover {
+    transform: translateY(-10px);
+}
+
+.edu-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 25px;
+    padding: 2px;
+    background: linear-gradient(#ffed78);
+
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+
+    opacity: 0.6;
+    
+    pointer-events: none;
+}
+
+/* IMAGE */
+.edu-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* CONTENT */
+.edu-content {
+    padding: 15px;
+    text-align: center;
+}
+
+.edu-content h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.edu-content p {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 5px;
+}
+
+/* MAP BUTTON */
+.map-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: #ffed78;
+    color: #000;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+
+    /* FIX */
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
+}
+
+.map-btn:hover {
+    background: #c48805;
+    color: #fff;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: black;
+    font-size: 12px;
+}
